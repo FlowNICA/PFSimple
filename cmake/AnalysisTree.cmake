@@ -9,6 +9,12 @@ if(PFSimple_BUNDLED_AT)
             GIT_SHALLOW ${PFSimple_BUNDLED_AT_GIT_SHALLOW}
     )
     FetchContent_MakeAvailable(AnalysisTree)
+    if(CMAKE_CXX_STANDARD GREATER_EQUAL 20)
+        file(READ "${AnalysisTree_SOURCE_DIR}/infra/Variable.hpp" ANALYSISTREE_VARIABLE_HPP)
+        string(REPLACE "field.template GetValue(object)" "field.GetValue(object)"
+               ANALYSISTREE_VARIABLE_HPP "${ANALYSISTREE_VARIABLE_HPP}")
+        file(WRITE "${AnalysisTree_SOURCE_DIR}/infra/Variable.hpp" "${ANALYSISTREE_VARIABLE_HPP}")
+    endif()
     list(APPEND PROJECT_INCLUDE_DIRECTORIES ${AnalysisTree_BINARY_DIR}/include)
     list(APPEND PROJECT_LINK_LIBRARIES AnalysisTreeBase AnalysisTreeInfra)
     message(STATUS "AT: ${AnalysisTree_BINARY_DIR} ${AnalysisTree_SOURCE_DIR}")

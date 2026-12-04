@@ -2,6 +2,12 @@ cmake_minimum_required(VERSION 3.14)
 project(PFSimple CXX)
 set(PROJECT_VERSION 1.0)
 
+# External projects are configured at build-system generation time, so avoid
+# the system-wide /usr/local default which usually requires root privileges.
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/install" CACHE PATH "Install path prefix" FORCE)
+endif()
+
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 if(NOT DEFINED CMAKE_CXX_STANDARD)
@@ -50,19 +56,17 @@ set(FIXTARGET TRUE CACHE BOOL "Compile for fix target geometry.")
 
 find_package(ROOT REQUIRED RIO)
 find_package(KFParticle QUIET)
-find_package(Vc QUIET)
 
 set(EXTERNAL_DIR ${CMAKE_BINARY_DIR}/external)
 set(EXTERNAL_INSTALL_DIR ${CMAKE_INSTALL_PREFIX}/external)
 
 if(KFParticle_FOUND)
     Message("KFParticle found")
-    find_package(Vc REQUIRED)
-    include_directories(${KFParticle_INCLUDE_DIR} ${Vc_INCLUDE_DIR})
+    include_directories(${KFParticle_INCLUDE_DIR})
 else()
     Message("KFParticle is not found. It will be installed as external package")
     include(KFParticle)
-    include_directories(${CMAKE_SOURCE_DIR} ${ROOT_INCLUDE_DIRS} ${PROJECT_INCLUDE_DIRECTORIES} ${Vc_INCLUDE_DIR})
+    include_directories(${CMAKE_SOURCE_DIR} ${ROOT_INCLUDE_DIRS} ${PROJECT_INCLUDE_DIRECTORIES})
 endIf()
 message(STATUS "PROJECT_INCLUDE_DIRECTORIES ${PROJECT_INCLUDE_DIRECTORIES}")
 

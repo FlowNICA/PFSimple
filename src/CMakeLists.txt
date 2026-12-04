@@ -10,13 +10,13 @@ string(REPLACE ".cpp" ".hpp" HEADERS "${SOURCES}")
 list(APPEND HEADERS "Constants.hpp")
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/interface ${CMAKE_CURRENT_SOURCE_DIR} ${PROJECT_INCLUDE_DIRECTORIES} )
-link_directories(${PROJECT_LINK_DIRECTORIES} ${Vc_LIB_DIR})
+link_directories(${PROJECT_LINK_DIRECTORIES})
 
 add_library(KFParticleSimple SHARED ${SOURCES} G__KFParticleSimple.cxx)
 
 ROOT_GENERATE_DICTIONARY(G__KFParticleSimple ${HEADERS} LINKDEF KFSimpleLinkDef.h OPTIONS "-DDO_TPCCATRACKER_EFF_PERFORMANCE" "-DNonhomogeneousField" "-DCBM" "-DUSE_TIMERS")
 add_dependencies(KFParticleSimple KFParticleInterface)
-target_link_libraries(KFParticleSimple ${ROOT_LIBRARIES} KFParticle KFParticleInterface Vc)
+target_link_libraries(KFParticleSimple ${ROOT_LIBRARIES} KFParticle KFParticleInterface)
 
 add_target_property(KFParticleSimple COMPILE_FLAGS "-DDO_TPCCATRACKER_EFF_PERFORMANCE -DNonhomogeneousField -DCBM -DUSE_TIMERS")
 
@@ -32,7 +32,7 @@ if(PFSimple_BUILD_TESTS)
 
     add_executable(PFSimple_UnitTests ${TEST_SOURCES})
     add_dependencies(PFSimple_UnitTests KFParticleSimple)
-    target_link_libraries(PFSimple_UnitTests  PRIVATE KFParticleSimple KFParticleInterface KFParticle Vc gtest_main)
+    target_link_libraries(PFSimple_UnitTests  PRIVATE KFParticleSimple KFParticleInterface KFParticle gtest_main)
     gtest_discover_tests(PFSimple_UnitTests TEST_PREFIX PFSimple_)
 endif()
 

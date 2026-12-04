@@ -19,6 +19,9 @@ if (PFSimple_BUILD_TESTS)
     # Prevent overriding the parent project's compiler/linker
     # settings on Windows
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    if(NOT DEFINED CMAKE_POLICY_VERSION_MINIMUM)
+        set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+    endif()
 
     # Add googletest directly to our build. This defines
     # the gtest and gtest_main targets.

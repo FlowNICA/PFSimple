@@ -4,18 +4,21 @@ set(KFParticle_LIBRARY_DIR ${KFParticle_INSTALL_DIR}/lib)
 
 ExternalProject_Add(KFParticle_Ext
         GIT_REPOSITORY  "https://github.com/FlowNICA/KFParticle"
-        GIT_TAG         "cmake"
+        GIT_TAG         "a256eb0"
         UPDATE_DISCONNECTED ${UPDATE_DISCONNECTED}
         SOURCE_DIR      "${EXTERNAL_DIR}/KFParticle_src"
         BINARY_DIR      "${EXTERNAL_DIR}/KFParticle_build"
         INSTALL_DIR     "${KFParticle_INSTALL_DIR}"
+        PATCH_COMMAND   ${CMAKE_COMMAND} -DSOURCE_DIR=<SOURCE_DIR> -P ${CMAKE_CURRENT_LIST_DIR}/KFParticlePatch.cmake
         CMAKE_ARGS
         "-DEXTERNAL_INSTALL_DIR=${KFParticle_INSTALL_DIR}"
         "-DCMAKE_INSTALL_PREFIX=${KFParticle_INSTALL_DIR}"
         "-DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}"
+        "-DCMAKE_CXX_FLAGS_RELEASE=${CMAKE_CXX_FLAGS_RELEASE}"
         "-DCMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}"
         "-DCMAKE_CXX_STANDARD=${CMAKE_CXX_STANDARD}"
         "-DFIXTARGET=TRUE"
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
         )
 list(APPEND PROJECT_DEPENDENCIES KFParticle_Ext)
 list(APPEND PROJECT_LINK_DIRECTORIES ${KFParticle_LIBRARY_DIR})
